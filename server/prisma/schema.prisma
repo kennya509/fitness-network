@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Gym {
+  id               Int         @id @default(autoincrement())
+  name             String
+  address          String
+  description      String      @default("")
+  gallery          String      @default("")
+  image_url        String      @default("")
+  lat              Float
+  lng              Float
+  current_visitors Int         @default(0)
+  capacity         Int         @default(30)
+  trainers         Trainer[]
+  equipment        Equipment[]
+  tariffs          Tariff[]    // <--- СВЯЗЬ С ТАРИФАМИ
+}
+
+model Equipment {
+  id          Int     @id @default(autoincrement())
+  gymId       Int
+  name        String
+  description String
+  gif_url     String
+  muscles     String
+  is_unique   Boolean @default(false)
+  gym         Gym     @relation(fields: [gymId], references: [id])
+}
+
+model Trainer {
+  id              Int    @id @default(autoincrement())
+  gymId           Int
+  name            String
+  specialization  String
+  photo_url       String
+  preview_gif_url String
+  description     String @default("")
+  achievements    String @default("")
+  contact_info    String @default("")
+  gym             Gym    @relation(fields: [gymId], references: [id])
+}
+
+// === НОВАЯ МОДЕЛЬ ДЛЯ ПРАЙСА ===
+model Tariff {
+  id      Int     @id @default(autoincrement())
+  gymId   Int
+  period  String  // Напр. "1 місяць", "3 місяці"
+  amount  String  // Напр. "800 грн"
+  desc    String  // Напр. "Базовий доступ"
+  popular Boolean @default(false)
+  gym     Gym     @relation(fields: [gymId], references: [id])
+}
