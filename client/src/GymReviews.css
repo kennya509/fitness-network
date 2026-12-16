@@ -1,0 +1,23 @@
+.club-hero:has(.gym-rating) { display: flex; justify-content: space-between; gap: 18px; align-items: center; }
+.gym-rating { flex: none; text-align: right; }
+.gym-stars { display: flex; justify-content: flex-end; }
+.gym-stars button, .gym-rating-summary { border: 0; background: none; cursor: pointer; }
+.gym-stars button { padding: 0 2px; color: #c8d6cb; font-size: 24px; line-height: 1.25; }
+.gym-stars button.filled { color: #ffdc84; }
+.gym-rating-summary { color: #e4f2de; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.gym-rating small { display: block; color: #d4e2cf; font-size: 11px; }
+.gym-reviews { max-width: 720px; margin: auto; }
+.gym-reviews form, .gym-reviews article { margin-top: 14px; padding: 16px; border: 1px solid #d8e2d8; border-radius: 13px; background: white; }
+.gym-reviews label { font-weight: 650; }
+.gym-reviews textarea { display: block; width: 100%; box-sizing: border-box; margin: 8px 0; padding: 10px; border: 1px solid #aec1b2; border-radius: 8px; resize: vertical; font: inherit; }
+.gym-reviews form div, .gym-reviews article header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gym-reviews form button { margin-left: auto; padding: 9px 14px; border: 0; border-radius: 8px; background: #234b3d; color: white; cursor: pointer; }
+.gym-reviews form button:disabled { opacity: .55; }
+.gym-reviews article header b { margin-left: auto; color: #705419; }
+.gym-reviews article small { color: #536c5b; font-size: 12px; }
+.gym-reviews article p { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .club-hero:has(.gym-rating) { flex-wrap: wrap; gap: 6px; }
+  .gym-rating { text-align: left; }
+  .gym-stars { justify-content: flex-start; }
+}

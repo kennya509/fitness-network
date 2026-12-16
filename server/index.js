@@ -7,6 +7,8 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+app.use('/api/chat', require('./api/routes/chat'));
+app.use('/api/gyms/:gymId/reviews', require('./api/routes/reviews'));
 
 // Підключаємо маршрути
 app.use('/api/gyms', gymsRouter);

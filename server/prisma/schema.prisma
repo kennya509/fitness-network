@@ -20,7 +20,21 @@ model Gym {
   capacity         Int         @default(30)
   trainers         Trainer[]
   equipment        Equipment[]
+  reviews          GymReview[]
   tariffs          Tariff[]    // <--- СВЯЗЬ С ТАРИФАМИ
+}
+
+model GymReview {
+  gymId     Int
+  authorKey String
+  name      String
+  stars     Int
+  text      String   @default("")
+  demo      Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+  gym       Gym      @relation(fields: [gymId], references: [id], onDelete: Cascade)
+
+  @@id([gymId, authorKey])
 }
 
 model Equipment {
@@ -56,4 +70,31 @@ model Tariff {
   desc    String  // Напр. "Базовий доступ"
   popular Boolean @default(false)
   gym     Gym     @relation(fields: [gymId], references: [id])
+}
+
+model ChatMember {
+  id       String        @id
+  name     String
+  banned   Boolean       @default(false)
+  messages ChatMessage[]
+}
+
+model ChatMessage {
+  id       Int        @id @default(autoincrement())
+  memberId String
+  member   ChatMember @relation(fields: [memberId], references: [id])
+  text     String
+  sentAt   DateTime   @default(now())
+  replyToId Int?
+  replyTo   ChatMessage? @relation("ChatReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies   ChatMessage[] @relation("ChatReplies")
+  demoStep  Int? @unique
+
+  @@index([replyToId])
+}
+
+model ChatDemoClock {
+  id     Int      @id
+  step   Int      @default(0)
+  nextAt DateTime @default(now())
 }

@@ -356,9 +356,33 @@ html, body, #root {
   box-shadow: 0 6px 16px rgba(0,123,255,0.4);
 }
 
-.gallery { display: flex; gap: 12px; margin-top: 15px; overflow-x: auto; padding-bottom: 10px; }
-.thumb { width: 150px; height: 100px; object-fit: cover; border-radius: 10px; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-.thumb:hover { transform: scale(1.05); }
+.gallery {
+  display: grid;
+  /* Создает адаптивную сетку: колонки минимум 140px, максимум 1fr (на всю доступную ширину) */
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+  gap: 15px; /* Красивые отступы между фотографиями */
+  margin-top: 15px;
+  padding: 5px;
+  overflow: visible; /* Убираем скролл, если он был */
+}
+
+/* Сами фотографии */
+.thumb {
+  width: 100%;
+  height: 120px; /* Одинаковая высота для всех карточек */
+  object-fit: cover; /* Фото будут заполнять блок без искажения пропорций */
+  border-radius: 12px; /* Мягкие скругления углов */
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Легкая тень для объема */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Плавная анимация наведения */
+}
+
+/* Эффект при наведении (hover) */
+.thumb:hover {
+  transform: scale(1.05) translateY(-3px); /* Чуть увеличиваем и приподнимаем фото */
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3); /* Тень в цвет твоей темы (синяя) */
+  z-index: 2;
+}
 
 .trainers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
 .trainer-card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 12px; transition: 0.2s; text-align: center; }

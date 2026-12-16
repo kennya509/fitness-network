@@ -1,0 +1,20 @@
+CREATE TABLE "ChatMember" (
+    "id" TEXT PRIMARY KEY,
+    "name" TEXT NOT NULL,
+    "banned" BOOLEAN NOT NULL DEFAULT false
+);
+
+CREATE TABLE "ChatMessage" (
+    "id" SERIAL PRIMARY KEY,
+    "memberId" TEXT NOT NULL REFERENCES "ChatMember"("id") ON UPDATE CASCADE,
+    "text" TEXT NOT NULL,
+    "sentAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE "ChatDemoClock" (
+    "id" INTEGER PRIMARY KEY,
+    "step" INTEGER NOT NULL DEFAULT 0,
+    "nextAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO "ChatDemoClock" ("id") VALUES (1);

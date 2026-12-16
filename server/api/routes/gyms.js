@@ -4,6 +4,15 @@ const { PrismaClient } = require('@prisma/client');
 
 const prisma = new PrismaClient();
 
+router.get('/ratings', async (req, res) => {
+  const ratings = await prisma.gymReview.groupBy({
+    by: ['gymId'], where: { demo: false }, _avg: { stars: true }, _count: { stars: true }
+  });
+  res.json(Object.fromEntries(ratings.map(row => [row.gymId, {
+    average: row._avg.stars, count: row._count.stars
+  }])));
+});
+
 // 1. Отримання всіх залів (із автозаповненням дефолтного прайсу)
 router.get('/', async (req, res) => {
   try {
